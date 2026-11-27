@@ -26,13 +26,14 @@ namespace ZombieFPS
             Context.Add("Health", 0);
             Context.Add("Ammo", 0);
             Context.Add("EnemyCount", 0);
-            Context.Add("Bladder", 0);
-            Context.Add("DistanceToFridge", 0);
+            Context.Add("PickUpCountHealth", 0);
+            Context.Add("PickUpAmmoCount", 0);
             Context.Add("DistanceToToilet", 0);
             Context.Add("DistanceToBed", 0);
             Context.Add("DistanceToPC", 0);
 
             _allSpawnPoints = (List<SpawnPointInfo>)context.EnemySpawnPoints;
+            _allPickupPoint = (List<SpawnPointInfo>)context.PickupSpawnPoints;
         }
 
         public void Tick(DirectorContext context, DirectorActions actions, float deltaTime)
@@ -43,39 +44,53 @@ namespace ZombieFPS
 
             Context["Health"] = context.Player.HealthRatio;
             Context["Ammo"] = context.Player.AmmoRatio;
+            Context["EnemyCount"] = Mathf.Clamp01(context.CountEnemies() / 20f);
+            Context["PickUpCount"] = Mathf.Clamp01(context.CountPickups(PickupType.Health) / 2f);
+            Context["PickUpAmmoCount"] = Mathf.Clamp01(context.CountPickups(PickupType.Ammo) / 4f);
 
             var bestAction = ChooseAction();
-            Debug.Log(context.Player.CurrentZone);
-            Debug.Log(bestAction.Name);
+            DirectorDebug.Log(bestAction.Name); 
             
             switch (bestAction.Name)
             {
+                case "SpawnEnemies++":
+                    if (!context.Player.IsInSafeRoom)
+                        foreach (var sp in _spawnPointsZone)
+                        {
+                            if (!sp.IsVisibleToPlayer && sp.DistanceToPlayer < 40f & context.CountEnemies() < 6) SpawnHord(actions, sp);
+                        }
+                    break;
                 case "SpawnEnemies":
                     if (!context.Player.IsInSafeRoom)
                         foreach (var sp in _spawnPointsZone)
                         {
-                            if (!sp.IsVisibleToPlayer && sp.DistanceToPlayer < 10f & context.CountEnemies() < 5) SpawnHord(actions, sp);
+                            if (!sp.IsVisibleToPlayer && sp.DistanceToPlayer < 40f & context.CountEnemies() < 2) SpawnHord(actions, sp);
                         }
                     break;
                 case "SpawnHealth":
                     if (!context.Player.IsInSafeRoom)
                     {
+                        SpawnPointInfo nearest = _pickupPointZone[0];
                         foreach (var sp in _pickupPointZone)
                         {
-                            var randomIndex =  Random.Range(0, _pickupPointZone.Count);
-                            if(!_pickupPointZone[randomIndex].IsOccupied) actions.SpawnPickup(PickupType.Health, _pickupPointZone[randomIndex]);
+                            if (sp.DistanceToPlayer > nearest.DistanceToPlayer) continue;
+                            if (sp.IsOccupied) continue;
+                            nearest = sp;
                         }
+                        actions.SpawnPickup(PickupType.Health, nearest);
                     }
                     break;
                 case "SpawnAmmo":
                     if (!context.Player.IsInSafeRoom)
                     {
+                        SpawnPointInfo nearest = _pickupPointZone[0];
                         foreach (var sp in _pickupPointZone)
                         {
-                            var randomIndex =  Random.Range(0, _pickupPointZone.Count);
-                            Debug.Log(randomIndex);
-                            if(!_pickupPointZone[randomIndex].IsOccupied) actions.SpawnPickup(PickupType.Ammo, _pickupPointZone[randomIndex]);
+                            if (sp.DistanceToPlayer > nearest.DistanceToPlayer) continue;
+                            if (sp.IsOccupied) continue;
+                            nearest = sp;
                         }
+                        actions.SpawnPickup(PickupType.Ammo, nearest);
                     }
                     break;
                 
