@@ -11026,6 +11026,60 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       Weight: 1
+  - Name: SpawnEnemies
+    Considerations:
+    - Key: Health
+      Curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Weight: 1
+    - Key: EnemyCount
+      Curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -2.6666665
+          outSlope: -2.6666665
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.05
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -0.04155844
+          outSlope: -0.04155844
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.22916669
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Weight: 1
   - Name: SpawnAmmo
     Considerations:
     - Key: Ammo
@@ -11134,60 +11188,6 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       Weight: 0.7
-  - Name: SpawnEnemies
-    Considerations:
-    - Key: Health
-      Curve:
-        serializedVersion: 2
-        m_Curve:
-        - serializedVersion: 3
-          time: 0
-          value: 1
-          inSlope: 0
-          outSlope: 0
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0
-          outWeight: 0
-        - serializedVersion: 3
-          time: 1
-          value: 0
-          inSlope: 0
-          outSlope: 0
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0
-          outWeight: 0
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      Weight: 1
-    - Key: EnemyCount
-      Curve:
-        serializedVersion: 2
-        m_Curve:
-        - serializedVersion: 3
-          time: 0
-          value: 1
-          inSlope: -2.6666665
-          outSlope: -2.6666665
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0
-          outWeight: 0.05
-        - serializedVersion: 3
-          time: 1
-          value: 0
-          inSlope: -0.04155844
-          outSlope: -0.04155844
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.22916669
-          outWeight: 0
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      Weight: 1
   - Name: GiveAdrenaline
     Considerations:
     - Key: Health
@@ -11233,6 +11233,86 @@ MonoBehaviour:
           time: 1
           value: 1
           inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Weight: 1
+  - Name: SpawnGrenade
+    Considerations:
+    - Key: Grenade
+      Curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Weight: 1
+    - Key: PickUpAmmoCount
+      Curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -3.1746037
+          outSlope: -3.1746037
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.0375
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      Weight: 0.7
+    - Key: EnemyCount
+      Curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
